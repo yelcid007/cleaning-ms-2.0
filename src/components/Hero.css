@@ -1,0 +1,162 @@
+.hero {
+  background: transparent;
+  color: var(--white);
+  padding: 100px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 1;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255, 111, 0, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(0, 150, 136, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.container{  
+    display: flex;
+    justify-content: center; /* centra horizontal */
+}
+.hero-content {
+
+  flex: 1;
+  justify-content: right;
+  z-index: 1;
+}
+
+.hero-title {
+  justify-content: center;
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+    display: flex;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hero-buttons button {
+  font-size: 1.1rem;
+  padding: 15px 35px;
+}
+
+.hero-buttons .btn-primary {
+  background: #31223D;
+  color: var(--white);
+  border: none;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.hero-buttons .btn-accent {
+  background: #696569;
+  color: var(--white);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.hero-visual {
+  flex: 1;
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-card {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: pulse 3s ease-in-out infinite;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+@media (max-width: 1024px) {
+  .hero {
+    padding: 60px 0;
+    min-height: auto;
+    flex-direction: column;
+  }
+
+  .container {
+    flex-direction: column;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    text-align: center;
+  }
+
+  .hero-visual {
+    height: 300px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-buttons {
+    
+    flex-direction: column;
+    align-items: center;
+  }
+
+
+  .floating-card {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    margin: 10px 0;
+  }
+}
